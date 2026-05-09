@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Music Player</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="ph-fill ph-vinyl-record"></i>
+                <span>SoundVibe</span>
+            </div>
+            
+            <nav class="nav-menu">
+                <p class="nav-title">Menu</p>
+                <a href="#" class="nav-item active"><i class="ph ph-house"></i> Home</a>
+                <a href="#" class="nav-item"><i class="ph ph-compass"></i> Discover</a>
+                <a href="#" class="nav-item"><i class="ph ph-microphone-stage"></i> Artists</a>
+                <a href="#" class="nav-item"><i class="ph ph-headphones"></i> Podcasts</a>
+                
+                <p class="nav-title mt-2">Library</p>
+                <a href="#" class="nav-item"><i class="ph ph-clock-counter-clockwise"></i> Recent</a>
+                <a href="#" class="nav-item"><i class="ph ph-heart"></i> Favorites</a>
+                <a href="#" class="nav-item"><i class="ph ph-playlist"></i> Playlists</a>
+            </nav>
+
+            <div class="upgrade-card glass-panel">
+                <p>Go Premium</p>
+                <span>Unlock high fidelity audio and offline listening.</span>
+                <button class="btn-primary">Upgrade</button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="search-bar glass-panel">
+                    <i class="ph ph-magnifying-glass"></i>
+                    <input type="text" placeholder="Search for songs, artists, podcasts...">
+                </div>
+                <div class="user-profile">
+                    <i class="ph ph-bell"></i>
+                    <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=100&q=80" alt="User Profile" class="avatar">
+                </div>
+            </header>
+
+            <div class="content-scroll">
+                <!-- Featured Banner -->
+                <section class="featured-banner">
+                    <div class="banner-info">
+                        <span class="badge">Trending Now</span>
+                        <h1 id="featured-title">Midnight City Vibe</h1>
+                        <p id="featured-artist">Synthwave Dreams</p>
+                        <div class="banner-actions">
+                            <button class="btn-primary" id="btn-play-featured"><i class="ph-fill ph-play"></i> Play Now</button>
+                            <button class="btn-secondary"><i class="ph ph-heart"></i></button>
+                        </div>
+                    </div>
+                    <div class="banner-overlay"></div>
+                    <img id="featured-bg" src="https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?auto=format&fit=crop&w=1200&q=80" alt="Featured Background">
+                </section>
+
+                <div class="grid-layout">
+                    <!-- Top Tracks Playlist -->
+                    <section class="playlist-section">
+                        <div class="section-header">
+                            <h2>Top Tracks</h2>
+                            <a href="#">See All</a>
+                        </div>
+                        <div class="playlist-container" id="playlist-container">
+                            <!-- Playlist items injected via JS -->
+                        </div>
+                    </section>
+
+                    <!-- Popular Albums / Cards -->
+                    <section class="albums-section">
+                        <div class="section-header">
+                            <h2>Popular Albums</h2>
+                            <div class="nav-arrows">
+                                <button><i class="ph ph-caret-left"></i></button>
+                                <button><i class="ph ph-caret-right"></i></button>
+                            </div>
+                        </div>
+                        <div class="albums-grid">
+                            <!-- Album Cards -->
+                            <div class="album-card glass-panel">
+                                <div class="album-art-container">
+                                    <img src="https://images.unsplash.com/photo-1493225457124-a1a2a56dfa19?auto=format&fit=crop&w=300&q=80" alt="Album 1">
+                                    <button class="play-overlay"><i class="ph-fill ph-play"></i></button>
+                                </div>
+                                <h3>Neon Nights</h3>
+                                <p>Retro Synth</p>
+                            </div>
+                            <div class="album-card glass-panel">
+                                <div class="album-art-container">
+                                    <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=300&q=80" alt="Album 2">
+                                    <button class="play-overlay"><i class="ph-fill ph-play"></i></button>
+                                </div>
+                                <h3>Acoustic Soul</h3>
+                                <p>Live Sessions</p>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </main>
+
+        <!-- Bottom Music Controller -->
+        <div class="bottom-controller glass-panel">
+            <div class="now-playing">
+                <div class="track-art" id="player-art">
+                    <img src="https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?auto=format&fit=crop&w=100&q=80" alt="Now Playing">
+                </div>
+                <div class="track-info">
+                    <h4 id="player-title">Select a track</h4>
+                    <p id="player-artist">Ready to play</p>
+                </div>
+                <button class="btn-icon"><i class="ph ph-heart"></i></button>
+            </div>
+
+            <div class="player-controls">
+                <div class="control-buttons">
+                    <button class="btn-icon" id="btn-shuffle" title="Shuffle"><i class="ph ph-shuffle"></i></button>
+                    <button class="btn-icon" id="btn-prev" title="Previous"><i class="ph-fill ph-skip-back"></i></button>
+                    <button class="btn-play-pause" id="btn-play-pause" title="Play/Pause"><i class="ph-fill ph-play"></i></button>
+                    <button class="btn-icon" id="btn-next" title="Next"><i class="ph-fill ph-skip-forward"></i></button>
+                    <button class="btn-icon" id="btn-repeat" title="Repeat"><i class="ph ph-repeat"></i></button>
+                </div>
+                
+                <div class="progress-container">
+                    <span class="time current-time" id="current-time">0:00</span>
+                    <div class="progress-bar-bg" id="progress-area">
+                        <div class="progress-bar" id="progress-bar">
+                            <div class="progress-handle"></div>
+                        </div>
+                    </div>
+                    <span class="time total-time" id="total-time">0:00</span>
+                </div>
+            </div>
+
+            <div class="volume-controls">
+                <i class="ph ph-speaker-high" id="volume-icon"></i>
+                <div class="volume-bar-bg" id="volume-area">
+                    <div class="volume-bar" id="volume-bar">
+                        <div class="progress-handle"></div>
+                    </div>
+                </div>
+                <i class="ph ph-list queue-icon"></i>
+            </div>
+        </div>
+        
+        <!-- Mobile Bottom Nav -->
+        <nav class="mobile-nav glass-panel">
+            <a href="#" class="nav-item active"><i class="ph-fill ph-house"></i><span>Home</span></a>
+            <a href="#" class="nav-item"><i class="ph ph-magnifying-glass"></i><span>Search</span></a>
+            <a href="#" class="nav-item"><i class="ph ph-books"></i><span>Library</span></a>
+            <a href="#" class="nav-item"><i class="ph ph-vinyl-record"></i><span>Premium</span></a>
+        </nav>
+        
+    </div>
+
+    <!-- Background Ambient Glow Elements -->
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
